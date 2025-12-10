@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Edition - Design Mobilier Élégant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        :root {
+            --primary-dark: #0A0A0A;
+            --primary-red: #9D0B28;
+            --accent-red: #C41E3A;
+            --light-beige: #F8F4EF;
+            --dark-beige: #E8DFD5;
+            --text-light: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-gray: #6B6B6B;
+            --border-light: rgba(255, 255, 255, 0.15);
+            --spacing-xs: 10px;
+            --spacing-sm: 20px;
+            --spacing-md: 40px;
+            --spacing-lg: 80px;
+            --spacing-xl: 120px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        body {
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        h1 {
+            font-size: 4.5rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 300;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 300;
+        }
+        
+        h3 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 400;
+        }
+        
+        p {
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 18px 36px;
+            border: 1px solid var(--primary-red);
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            background: transparent;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            background: var(--primary-red);
+            color: var(--text-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(157, 11, 40, 0.15);
+        }
+        
+        .btn-filled {
+            background: var(--primary-red);
+            color: var(--text-light);
+            border-color: var(--primary-red);
+        }
+        
+        .btn-filled:hover {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(157, 11, 40, 0.2);
+        }
+        
+        .btn-light {
+            border-color: var(--text-light);
+            color: var(--text-light);
+        }
+        
+        .btn-light:hover {
+            background: var(--text-light);
+            color: var(--text-dark);
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            color: var(--text-light);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            letter-spacing: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 40px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 400;
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-red);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-red);
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-icons i {
+            margin-left: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .nav-icons i:hover {
+            color: var(--primary-red);
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.5)), 
+                        url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') 
+                        center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            color: var(--text-light);
+            text-align: left;
+            padding: 0 100px;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: var(--spacing-lg);
+            letter-spacing: 3px;
+            color: var(--dark-beige);
+        }
+        
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-light);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+        
+        .selection {
+            display: flex;
+            height: 80vh;
+            position: relative;
+        }
+        
+        .selection-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-xl);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .selection-item:first-child {
+            background-color: var(--light-beige);
+            color: var(--text-dark);
+        }
+        
+        .selection-item:last-child {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+        }
+        
+        .selection-item h3 {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-sm);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .selection-item p {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            z-index: 2;
+            max-width: 300px;
+            text-align: center;
+        }
+        
+        .selection-item:hover {
+            flex: 1.3;
+        }
+        
+        .selection-item:first-child:hover {
+            background-color: #f0e9df;
+        }
+        
+        .selection-item:last-child:hover {
+            background-color: #1a1a1a;
+        }
+        
+        .selection-item:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(157, 11, 40, 0.05) 0%, rgba(157, 11, 40, 0) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .selection-item:hover:after {
+            opacity: 1;
+        }
+        
+        .promo {
+            background-color: var(--light-beige);
+            color: var(--text-dark);
+            padding: var(--spacing-xl) var(--spacing-md);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .promo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1519710164239-da123dc03ef4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+            opacity: 0.05;
+        }
+        
+        .promo-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .promo h2 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.2;
+        }
+        
+        .promo-subtitle {
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: var(--spacing-lg);
+            color: var(--text-gray);
+            font-weight: 300;
+        }
+        
+        .catalogue {
+            padding: var(--spacing-xl) var(--spacing-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #FFFFFF;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-lg);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 300;
+            width: 100%;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: var(--primary-red);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-md);
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            overflow: hidden;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: var(--transition);
+            background: #FFFFFF;
+            border-radius: 2px;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 0;
+            background-color: #f9f9f9;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+        
+        .product-info {
+            padding: var(--spacing-md);
+            text-align: center;
+            width: 100%;
+            background: #FFFFFF;
+        }
+        
+        .product-name {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+        
+        .product-category {
+            color: var(--primary-red);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: var(--text-dark);
+        }
+        
+        .journal {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            padding: var(--spacing-xl) var(--spacing-md);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .journal:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+            opacity: 0.15;
+        }
+        
+        .journal-content {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .journal h2 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            z-index: 2;
+        }
+        
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            padding: var(--spacing-xl) var(--spacing-md);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--spacing-lg);
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-sm);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            color: var(--primary-red);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+            font-weight: 300;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-red);
+            padding-left: 5px;
+        }
+        
+        .newsletter {
+            display: flex;
+            margin-top: var(--spacing-sm);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .newsletter input {
+            flex: 1;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .newsletter input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .newsletter button {
+            padding: 0 25px;
+            background: var(--primary-red);
+            color: var(--text-light);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+        
+        .newsletter button:hover {
+            background: var(--accent-red);
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: var(--spacing-md);
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            margin-right: 12px;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-red);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--border-light);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        @media (max-width: 1200px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero {
+                padding: 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 4.5rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 800px;
+            }
+            
+            .product-image {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .selection {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .selection-item {
+                height: 50vh;
+            }
+            
+            .hero {
+                height: 85vh;
+                padding: 0 40px;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 30px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .hero {
+                height: 80vh;
+                padding: 0 30px;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .promo h2 {
+                font-size: 2.5rem;
+            }
+            
+            .selection-item h3 {
+                font-size: 2.2rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+            
+            .product-image {
+                height: 350px;
+            }
+            
+            .journal-content {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 15px 25px;
+                font-size: 0.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .promo h2 {
+                font-size: 2rem;
+            }
+            
+            .selection-item {
+                padding: var(--spacing-lg) var(--spacing-md);
+            }
+            
+            .selection-item h3 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">red</div>
+        <nav>
+            <ul>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#editions">Éditions</a></li>
+                <li><a href="#professionnels">Professionnels</a></li>
+                <li><a href="#journal">Journal</a></li>
+                <li><a href="#boutique">Boutique</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-user"></i>
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Canapé Stanley</h1>
+            <div class="hero-subtitle">Élégance intemporelle et design audacieux</div>
+            <a href="#" class="btn btn-light">Découvrir la collection</a>
+        </div>
+        <div class="hero-scroll">Défiler</div>
+    </section>
+
+    <section class="selection">
+        <div class="selection-item">
+            <h3>Collections</h3>
+            <p>Découvrez nos créations exclusives et pièces uniques</p>
+            <a href="#" class="btn">Explorer</a>
+        </div>
+        <div class="selection-item">
+            <h3>Showroom</h3>
+            <p>Vivez l'expérience Red Edition dans nos espaces dédiés</p>
+            <a href="#" class="btn btn-light">Visiter</a>
+        </div>
+    </section>
+
+    <section class="promo">
+        <div class="promo-content">
+            <h2>Red Edition réinvente le mobilier contemporain</h2>
+            <div class="promo-subtitle">Des pièces iconiques conçues pour durer</div>
+            <a href="#" class="btn btn-filled">Voir la collection</a>
+        </div>
+    </section>
+
+    <section class="catalogue">
+        <h2 class="section-title">Nos pièces incontournables</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1010&q=80" 
+                         alt="Console Murale Judd - Console murale design en bois et métal">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Console Murale Judd</div>
+                    <div class="product-category">Console Murale</div>
+                    <div class="product-price">2 850 €</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Fauteuil Stanley - Fauteuil design en cuir et métal">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Fauteuil Stanley</div>
+                    <div class="product-category">Fauteuil</div>
+                    <div class="product-price">3 450 €</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80" 
+                         alt="Table Basse Marbre - Table basse en marbre et acier">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Table Basse Marbre</div>
+                    <div class="product-category">Table Basse</div>
+                    <div class="product-price">4 200 €</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="journal">
+        <h2>Journal Red Edition</h2>
+        <div class="journal-content">
+            <p>Notre Journal est un espace dédié aux tendances que nous repérons, aux collaborations exclusives avec d'autres marques et créateurs, à nos coups de cœur du moment, et à notre actualité. Découvrez l'univers Red Edition à travers nos récits et inspirations.</p>
+        </div>
+        <a href="#" class="btn btn-light">Lire le journal</a>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>À propos</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Notre histoire</a></li>
+                    <li><a href="#">Notre philosophie</a></li>
+                    <li><a href="#">L'atelier</a></li>
+                    <li><a href="#">Presse</a></li>
+                    <li><a href="#">Carrières</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Nos adresses</h4>
+                <ul class="footer-links">
+                    <li>Paris - Le Marais</li>
+                    <li>Lyon - Confluence</li>
+                    <li>Bruxelles - Sablon</li>
+                    <li>Genève - Vieille Ville</li>
+                    <li>Milan - Brera</li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Conditions générales</a></li>
+                    <li><a href="#">Retours & Échanges</a></li>
+                    <li><a href="#">Livraison & Installation</a></li>
+                    <li><a href="#">Service client</a></li>
+                    <li><a href="#">Conseils en design</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Newsletter</h4>
+                <p>Inscrivez-vous pour recevoir nos actualités, inspirations et offres exclusives.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Votre adresse email">
+                    <button type="submit">S'inscrire</button>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Red Edition. Tous droits réservés.</p>
+            <p>Design Mobilier d'Exception - Fabriqué en Europe</p>
+        </div>
+    </footer>
+</body>
+</html>
